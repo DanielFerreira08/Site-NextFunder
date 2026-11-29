@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexFunder — Rede Empresarial B2B</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-slate-950 text-white min-h-screen w-full overflow-hidden select-none">
+
+    <!-- Caixa de mensagens rápidas no fundo do ecrã -->
+    <div id="caixa-avisos" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-11/12 max-w-sm"></div>
+
+    <!-- PARTE 1: ECRÃ DE ENTRADA E REGISTO -->
+    <div id="ecra-entrada" class="w-full min-h-screen bg-slate-950 flex items-center justify-center p-4 md:p-8 z-40 overflow-y-auto">
+        <div class="w-full max-w-5xl bg-slate-900 rounded-3xl shadow-2xl border border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+            
+            <!-- Coluna da esquerda: Apresentação da NexFunder -->
+            <div class="hidden lg:flex flex-col justify-between p-10 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950/30 border-r border-slate-800">
+                <div>
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center p-1.5">
+                            <svg viewBox="0 0 140 120" class="w-full h-full">
+                                <path d="M26 78 L38 22 L70 22 L120 96 L104 96 L64 36 L44 36 Z" fill="#0b2f52"/>
+                                <path d="M62 46 L74 46 L94 76 L83 84 Z" fill="#0b2f52"/>
+                                <path d="M18 96 L52 44 C56 38 64 40 64 48 L64 78 L98 32 L86 24 L124 14 L120 52 L109 43 L66 96 C61 101 52 98 52 90 L52 66 L33 96 Z" fill="#13996b"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-black text-white block leading-none">NEX<span class="font-semibold text-slate-300">FUNDER</span></span>
+                            <span class="text-[10px] font-bold uppercase text-emerald-400 mt-1 block">Rede de Negócios B2B</span>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-black text-white leading-tight mb-4">Liga a tua empresa aos parceiros e investidores certos.</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-8">Descobre empresas verificadas, cria grupos de trabalho e destaca a tua marca no mercado.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl">
+                            <i class="fa-solid fa-handshake text-emerald-400 text-lg"></i>
+                            <div>
+                                <h4 class="text-xs font-black text-white">Ligações Empresariais</h4>
+                                <p class="text-[11px] text-slate-400">Filtra por setor de atividade e interesses.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl">
+                            <i class="fa-solid fa-circle-check text-sky-400 text-lg"></i>
+                            <div>
+                                <h4 class="text-xs font-black text-white">Selo VIP e Destaque</h4>
+                                <p class="text-[11px] text-slate-400">Visibilidade prioritária nas pesquisas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-6 border-t border-slate-800 flex justify-between text-[11px] text-slate-500">
+                    <span>© 2026 NexFunder</span>
+                    <span>Porto, Portugal</span>
+                </div>
+            </div>
+
+            <!-- Coluna da direita: Formulário de acesso -->
+            <div class="flex flex-col items-center justify-center p-8 md:p-12">
+                <h1 class="text-2xl md:text-3xl font-black text-white mb-1">Bem-vindo à NexFunder</h1>
+                <p class="text-slate-400 text-xs mb-6 text-center">Entra na tua conta empresarial ou cria um novo perfil.</p>
+
+                <div class="w-full max-w-sm bg-slate-950 p-1 rounded-xl flex mb-5 border border-slate-800">
+                    <button id="aba-entrar" type="button" onclick="mudarAbaEntrada('entrar')" class="flex-1 py-2 text-xs font-bold bg-slate-800 text-emerald-400 rounded-lg">Iniciar Sessão</button>
+                    <button id="aba-registar" type="button" onclick="mudarAbaEntrada('registar')" class="flex-1 py-2 text-xs font-bold text-slate-500 rounded-lg">Criar Conta</button>
+                </div>
+
+                <form onsubmit="processarEntrada(event)" class="w-full max-w-sm space-y-3 mb-6">
+                    <input type="text" id="campo-nome-empresa" placeholder="Nome da Empresa" class="hidden w-full bg-slate-800 text-sm text-white rounded-xl px-4 py-3 border border-slate-700 outline-none">
+                    <input type="email" id="campo-email-entrada" placeholder="Correio Eletrónico" required class="w-full bg-slate-800 text-sm text-white rounded-xl px-4 py-3 border border-slate-700 outline-none">
+                    <input type="password" id="campo-senha-entrada" placeholder="Palavra-passe" required class="w-full bg-slate-800 text-sm text-white rounded-xl px-4 py-3 border border-slate-700 outline-none">
+                    <button type="submit" id="botao-entrada" class="w-full py-3.5 bg-emerald-500 text-slate-950 font-black rounded-xl text-sm hover:bg-emerald-400">Entrar</button>
+                </form>
+
+                <button type="button" onclick="entrarComoVisitante()" class="text-slate-400 hover:text-white text-xs underline mb-4">Entrar sem conta (Modo Visitante)</button>
+                <button type="button" onclick="pedirCodigoAdmin()" class="text-slate-500 font-bold text-[11px] hover:text-amber-400">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Acesso de Administrador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTE 2: ENTRADA DE ADMINISTRADOR -->
+    <div id="ecra-admin-codigo" class="hidden w-full min-h-screen bg-slate-950 items-center justify-center p-4 z-40">
+        <div class="w-full max-w-md bg-slate-900 rounded-3xl p-8 border border-amber-500/30 text-center relative">
+            <button type="button" onclick="voltarEntrada()" class="absolute top-6 left-6 text-slate-400 hover:text-white text-xs font-bold">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Voltar
+            </button>
+            <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/40 rounded-2xl flex items-center justify-center mx-auto mb-4 mt-4">
+                <i class="fa-solid fa-id-card-clip text-3xl text-amber-400"></i>
+            </div>
+            <h2 class="text-2xl font-black text-white mb-2">Área de Administração</h2>
+            <p class="text-slate-400 text-xs mb-6">Escreve o teu número de credencial de 7 dígitos.</p>
+            <form onsubmit="verificarCredencialAdmin(event)" class="space-y-4">
+                <input type="password" id="campo-credencial" maxlength="7" placeholder="•••••••" required class="w-full bg-slate-950 text-center text-2xl tracking-[0.5em] font-black text-amber-400 rounded-2xl p-4 border border-slate-800 outline-none">
+                <button type="submit" class="w-full py-3.5 bg-amber-500 text-slate-950 font-black rounded-xl text-sm hover:bg-amber-400">Aceder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PARTE 3: PRIMEIRO REGISTO DO ADMINISTRADOR -->
+    <div id="ecra-admin-novo" class="hidden w-full min-h-screen bg-slate-950 items-center justify-center p-4 z-40 overflow-y-auto">
+        <div class="w-full max-w-lg bg-slate-900 rounded-3xl p-6 md:p-8 border border-amber-500/40">
+            <div class="flex justify-between items-center mb-4">
+                <button type="button" onclick="cancelarNovoAdmin()" class="text-slate-400 hover:text-white text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> Cancelar</button>
+                <span id="etiqueta-cargo-novo" class="text-[10px] font-black px-3 py-1 rounded-full border bg-amber-500/20 text-amber-400 border-amber-500/40">CARGO</span>
+            </div>
+            <div class="text-center mb-4">
+                <img id="foto-novo-admin" src="https://placehold.co/200x200/0f172a/38bdf8?text=ADM" onclick="document.getElementById('escolher-foto-admin').click()" class="w-20 h-20 mx-auto mb-2 rounded-2xl object-cover border-2 border-sky-400 cursor-pointer">
+                <input type="file" id="escolher-foto-admin" class="hidden" accept="image/*" onchange="carregarFotoAdmin(event)">
+                <h2 class="text-xl font-black text-white">Criar Conta de Administrador</h2>
+                <p class="text-slate-400 text-[11px]">Preenche os teus dados para ativar a tua conta oficial.</p>
+            </div>
+            <form onsubmit="guardarNovoAdmin(event)" class="space-y-3">
+                <input id="novo-admin-nome" type="text" placeholder="Nome Completo" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="novo-admin-arroba" type="text" placeholder="@identificador" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                    <input id="novo-admin-local" type="text" placeholder="Cidade, País" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="novo-admin-email" type="email" placeholder="Correio Eletrónico" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                    <input id="novo-admin-senha" type="password" minlength="6" placeholder="Palavra-passe" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                </div>
+                <textarea id="novo-admin-bio" rows="3" placeholder="Descrição do teu cargo e funções..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white"></textarea>
+                <button type="submit" class="w-full py-3.5 bg-amber-500 text-slate-950 font-black rounded-xl text-xs hover:bg-amber-400">Concluir e Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PARTE 4: SITE PRINCIPAL -->
+    <div id="site-principal" class="hidden w-full h-screen bg-slate-950 flex-col md:flex-row overflow-hidden">
+
+        <!-- Barra lateral esquerda (Computador) -->
+        <aside class="hidden md:flex flex-col justify-between w-64 bg-slate-900 border-r border-slate-800 p-5 shrink-0">
+            <div>
+                <button type="button" onclick="abrirJanela('janela-sobre')" class="w-full flex items-center space-x-3 p-2 rounded-2xl hover:bg-slate-800 text-left mb-6">
+                    <div class="w-10 h-10 bg-white rounded-xl p-1.5 shrink-0">
+                        <svg viewBox="0 0 140 120" class="w-full h-full">
+                            <path d="M26 78 L38 22 L70 22 L120 96 L104 96 L64 36 L44 36 Z" fill="#0b2f52"/>
+                            <path d="M62 46 L74 46 L94 76 L83 84 Z" fill="#0b2f52"/>
+                            <path d="M18 96 L52 44 C56 38 64 40 64 48 L64 78 L98 32 L86 24 L124 14 L120 52 L109 43 L66 96 C61 101 52 98 52 90 L52 66 L33 96 Z" fill="#13996b"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-lg font-black text-white block leading-none">NEX<span class="font-semibold text-slate-300">FUNDER</span></span>
+                        <span class="text-[9px] uppercase text-emerald-400 font-bold">Rede B2B</span>
+                    </div>
+                </button>
+
+                <div class="space-y-1.5">
+                    <button type="button" data-sec="sec-explorar" onclick="mostrarSeccao('sec-explorar')" class="botao-menu w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold text-emerald-400 bg-emerald-500/10">
+                        <i class="fa-solid fa-layer-group w-5"></i><span>Explorar Empresas</span>
+                    </button>
+                    <button type="button" data-sec="sec-procurar" onclick="mostrarSeccao('sec-procurar')" class="botao-menu w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-magnifying-glass w-5"></i><span>Procurar</span>
+                    </button>
+                    <button type="button" data-sec="sec-mensagens" onclick="mostrarSeccao('sec-mensagens')" class="botao-menu w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-white">
+                        <div class="flex items-center space-x-3"><i class="fa-solid fa-comments w-5"></i><span>Mensagens</span></div>
+                        <span id="aviso-msg-lado" class="hidden w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
+                    </button>
+                    <button type="button" data-sec="sec-perfil" onclick="mostrarSeccao('sec-perfil')" class="botao-menu w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-building w-5"></i><span>O Meu Perfil</span>
+                    </button>
+                    <button id="menu-lado-admin" type="button" data-sec="sec-admin" onclick="mostrarSeccao('sec-admin')" class="botao-menu hidden w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-400 hover:text-amber-400">
+                        <i class="fa-solid fa-shield-halved w-5"></i><span>Painel Admin</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-800">
+                <button type="button" onclick="abrirJanela('janela-sobre')" class="w-full py-2.5 px-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs font-bold text-slate-300 text-left">
+                    <i class="fa-solid fa-circle-info text-sky-400 mr-2"></i>Sobre a NexFunder
+                </button>
+                <button type="button" onclick="sairDaConta()" class="w-full py-2.5 px-3 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-xl text-xs font-bold text-rose-400">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i>Terminar Sessão
+                </button>
+            </div>
+        </aside>
+
+        <!-- Área principal à direita -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden">
+
+            <!-- Cabeçalho superior -->
+            <header class="flex justify-between items-center px-4 md:px-8 py-3.5 border-b border-slate-800 bg-slate-900/90 shrink-0">
+                <button type="button" onclick="abrirJanela('janela-sobre')" class="md:hidden flex items-center space-x-2">
+                    <span class="text-base font-black text-white">NEX<span class="font-semibold text-slate-300">FUNDER</span></span>
+                    <i class="fa-solid fa-circle-info text-xs text-emerald-400"></i>
+                </button>
+                <h2 id="titulo-topo" class="hidden md:block text-lg font-black text-white">Explorar Empresas</h2>
+
+                <div class="flex space-x-3 items-center">
+                    <button id="btn-entrar-topo" type="button" onclick="voltarParaLogin()" class="hidden bg-emerald-500 text-slate-950 font-black text-xs px-4 py-2 rounded-full">Iniciar Sessão</button>
+                    <button id="btn-notif-topo" type="button" onclick="abrirNotificacoes()" class="relative bg-slate-950 border border-slate-800 text-slate-300 hover:text-white px-3 py-2 rounded-xl flex items-center space-x-2">
+                        <i class="fa-solid fa-bell text-sm"></i>
+                        <span class="hidden md:inline text-xs font-bold">Notificações</span>
+                        <span id="ponto-notif" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full"></span>
+                    </button>
+                    <button id="caixa-perfil-topo" type="button" onclick="mostrarSeccao('sec-perfil')" class="hidden md:flex items-center space-x-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl">
+                        <img id="foto-topo" src="" class="w-7 h-7 rounded-lg object-cover">
+                        <span id="nome-topo" class="text-xs font-bold text-white max-w-[120px] truncate">Empresa</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Conteúdo das secções -->
+            <main class="flex-1 relative overflow-hidden bg-slate-950">
+
+                <!-- SECÇÃO 1: EXPLORAR EMPRESAS -->
+                <section id="sec-explorar" class="absolute inset-0 flex flex-col items-center justify-between p-4 md:p-6">
+                    <div class="w-full max-w-lg flex flex-col justify-between h-full relative">
+                        <div class="flex justify-center mb-3 z-30">
+                            <select id="filtro-setor" onchange="filtrarBaralho()" class="bg-slate-900 border border-slate-700 text-white text-xs rounded-full px-4 py-2.5 outline-none font-semibold"></select>
+                        </div>
+
+                        <div id="zona-cartoes" class="relative w-full flex-1 max-h-[600px] rounded-3xl overflow-hidden shadow-2xl"></div>
+
+                        <div id="sem-cartoes" class="hidden absolute inset-0 flex flex-col items-center justify-center text-slate-500 text-center p-6">
+                            <i class="fa-solid fa-radar text-4xl text-emerald-500/40 mb-3"></i>
+                            <p class="font-bold text-sm text-slate-300">Não há mais empresas neste filtro.</p>
+                            <button type="button" onclick="recomecarBaralho()" class="mt-4 px-5 py-2.5 bg-slate-800 text-emerald-400 text-xs font-bold rounded-full border border-slate-700">Ver Novamente</button>
+                        </div>
+
+                        <div class="flex justify-center items-center space-x-5 mt-4 z-30">
+                            <button type="button" onclick="desfazerEscolha()" class="w-12 h-12 bg-slate-900 rounded-full text-amber-400 border border-slate-800"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button type="button" onclick="escolherCartao('nao')" class="w-16 h-16 bg-slate-900 rounded-full text-rose-500 text-3xl border border-slate-800 hover:bg-rose-500/20"><i class="fa-solid fa-xmark"></i></button>
+                            <button type="button" onclick="escolherCartao('sim')" class="w-16 h-16 bg-slate-900 rounded-full text-emerald-500 text-3xl border border-slate-800 hover:bg-emerald-500/20"><i class="fa-solid fa-check"></i></button>
+                            <button type="button" onclick="irParaDestaque()" class="w-12 h-12 bg-slate-900 rounded-full text-purple-400 border border-slate-800"><i class="fa-solid fa-bolt"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECÇÃO 2: PROCURAR -->
+                <section id="sec-procurar" class="absolute inset-0 hidden flex-col p-4 md:p-8 overflow-hidden">
+                    <div class="w-full max-w-6xl mx-auto flex flex-col h-full overflow-hidden">
+                        <div id="barra-destaques" class="hidden mb-4 bg-amber-400 text-slate-950 rounded-xl overflow-hidden flex items-center shrink-0">
+                            <div class="bg-slate-950 text-amber-400 font-black text-[10px] px-3 py-2 shrink-0"><i class="fa-solid fa-bolt mr-1"></i> DESTAQUE</div>
+                            <div class="overflow-hidden flex-1 py-1.5"><div id="texto-destaques" class="faixa-movimento text-xs font-black"></div></div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 mb-4">
+                            <input id="caixa-pesquisa" type="text" onkeyup="pesquisarEmpresas()" placeholder="Procurar empresa, setor ou @identificador..." class="flex-1 bg-slate-900 text-xs md:text-sm text-white rounded-full px-5 py-3 border border-slate-800 outline-none">
+                            <button type="button" onclick="document.getElementById('zona-filtros').classList.toggle('hidden')" class="bg-slate-900 text-emerald-400 border border-slate-800 px-4 py-3 rounded-full text-xs font-bold">
+                                <i class="fa-solid fa-sliders mr-1"></i> Filtros
+                            </button>
+                        </div>
+
+                        <div id="zona-filtros" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-4 space-y-3 max-h-60 overflow-y-auto sem-barra shrink-0">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-white">Filtros</span>
+                                <button type="button" onclick="limparPesquisa()" class="text-xs text-rose-400 font-bold">Limpar</button>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-emerald-400 mb-1">Interesses:</p>
+                                <div id="filtros-interesses" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-sky-400 mb-1">Setores:</p>
+                                <div id="filtros-setores" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <p id="total-pesquisa" class="text-[11px] font-bold text-slate-400 uppercase mb-3">Empresas disponíveis</p>
+                        <div id="grelha-empresas" class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 content-start pb-6 sem-barra"></div>
+                    </div>
+                </section>
+
+                <!-- SECÇÃO 3: MENSAGENS E GRUPOS -->
+                <section id="sec-mensagens" class="absolute inset-0 hidden flex-col p-4 md:p-8 overflow-y-auto sem-barra">
+                    <div class="w-full max-w-5xl mx-auto">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-black uppercase text-emerald-400">Novas Ligações</h3>
+                            <div class="flex space-x-2">
+                                <button type="button" onclick="abrirNovoGrupo()" class="text-xs bg-emerald-500 text-slate-950 font-black px-3.5 py-1.5 rounded-full"><i class="fa-solid fa-users mr-1"></i> Criar Grupo</button>
+                                <button type="button" onclick="descarregarCsv()" class="text-xs bg-slate-900 text-slate-300 font-bold px-3.5 py-1.5 rounded-full border border-slate-800">Exportar CSV</button>
+                            </div>
+                        </div>
+                        <div id="fila-ligacoes" class="flex space-x-4 overflow-x-auto pb-4 mb-4 sem-barra"></div>
+                        <h3 class="text-xs font-black uppercase text-slate-400 mb-3">Conversas e Grupos</h3>
+                        <div id="grelha-conversas" class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-6"></div>
+                    </div>
+                </section>
+
+                <!-- SECÇÃO 4: O MEU PERFIL -->
+                <section id="sec-perfil" class="absolute inset-0 hidden flex-col p-4 md:p-8 overflow-y-auto sem-barra">
+                    <div class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8">
+                        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col items-center text-center">
+                            <div class="w-full flex justify-between items-center mb-4">
+                                <span id="perfil-tipo" class="text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-400">Conta Empresarial</span>
+                                <button type="button" onclick="abrirDefinicoes()" class="w-9 h-9 rounded-full bg-slate-950 border border-slate-800 text-slate-300 hover:text-emerald-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-gear"></i>
+                                </button>
+                            </div>
+
+                            <div id="moldura-perfil" class="relative w-28 h-28 rounded-2xl mb-3 overflow-hidden border-2 border-slate-700">
+                                <img id="foto-perfil" src="" class="w-full h-full object-cover">
+                                <button type="button" onclick="document.getElementById('escolher-foto-perfil').click()" class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover:opacity-100">
+                                    <i class="fa-solid fa-camera text-white text-xl"></i>
+                                </button>
+                                <input type="file" id="escolher-foto-perfil" class="hidden" accept="image/*" onchange="trocarFotoPerfil(event)">
+                            </div>
+
+                            <div id="selo-perfil-vip" class="hidden bg-sky-400 text-slate-950 font-black text-[10px] px-3 py-0.5 rounded-full mb-2">VIP VERIFICADO</div>
+                            <h2 id="nome-perfil" class="text-xl font-black text-white">---</h2>
+                            <p id="arroba-perfil" class="text-xs font-bold text-emerald-400 mb-1">@---</p>
+                            <p id="local-perfil" class="text-[11px] text-slate-400 mb-3">---</p>
+                            <p id="bio-perfil" class="text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-xl p-3.5 w-full text-left">---</p>
+
+                            <div class="grid grid-cols-2 gap-3 w-full mt-4">
+                                <button type="button" onclick="verSeguidores('seguidores')" class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                                    <span id="conta-seguidores" class="text-base font-black text-white block">0</span>
+                                    <span class="text-[10px] text-slate-400">Seguidores</span>
+                                </button>
+                                <button type="button" onclick="verSeguidores('aSeguir')" class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                                    <span id="conta-a-seguir" class="text-base font-black text-emerald-400 block">0</span>
+                                    <span class="text-[10px] text-slate-400">A Seguir</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="bg-slate-900 border border-sky-500/35 rounded-3xl p-5">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs uppercase font-black text-sky-400">Conta VIP e Destaque</span>
+                                    <span id="estado-perfil-vip" class="text-[10px] font-bold px-3 py-0.5 rounded-full bg-slate-800 text-slate-400">Conta Normal</span>
+                                </div>
+                                <div id="caixa-obter-vip" class="space-y-3 mb-3">
+                                    <p class="text-xs text-slate-300">Torna a tua conta <strong>VIP Verificada</strong> para ganhar o selo azul e destacar a empresa nas pesquisas.</p>
+                                    <button type="button" onclick="abrirJanelaVip()" class="w-full py-3 bg-sky-400 text-slate-950 font-black rounded-xl text-xs">Obter VIP Verificado</button>
+                                </div>
+                                <div id="barra-destaque-ativo" class="hidden bg-amber-400/15 border border-amber-400/40 rounded-xl p-3 mb-3 flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-black text-amber-300">Destaque Ativo!</p>
+                                        <p id="tempo-destaque" class="text-[11px] text-slate-300 font-mono">---</p>
+                                    </div>
+                                    <button type="button" onclick="desativarDestaque()" class="text-xs text-rose-400 font-bold">Parar</button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800">
+                                    <button type="button" onclick="ligarDestaque(1)" class="py-2.5 bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-400 border border-amber-500/40 rounded-xl text-xs font-black">1 Hora</button>
+                                    <button type="button" onclick="ligarDestaque(8)" class="py-2.5 bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-400 border border-amber-500/40 rounded-xl text-xs font-black">8 Horas</button>
+                                    <button type="button" onclick="ligarDestaque(24)" class="py-2.5 bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-400 border border-amber-500/40 rounded-xl text-xs font-black">24 Horas</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5">
+                                <label class="text-xs uppercase font-black text-slate-300 block mb-3">Os Teus Interesses</label>
+                                <div id="meus-interesses" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECÇÃO 5: PAINEL ADMINISTRATIVO -->
+                <section id="sec-admin" class="absolute inset-0 hidden flex-col p-4 md:p-8 overflow-y-auto sem-barra">
+                    <div class="w-full max-w-6xl mx-auto pb-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h2 class="text-xl font-black text-white">Painel de Administração NexFunder</h2>
+                                <p id="admin-cabecalho-info" class="text-xs text-slate-400 font-bold">---</p>
+                            </div>
+                            <span id="admin-cargo-badge" class="text-xs font-black px-3.5 py-1.5 rounded-full border">CARGO</span>
+                        </div>
+
+                        <div id="admin-resumo" class="grid grid-cols-3 gap-3 mb-5"></div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                            <button id="btn-criar-teste" type="button" onclick="criarEmpresaTeste()" class="py-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-xs rounded-xl">Criar Empresa de Teste</button>
+                            <button id="btn-limpar-tudo" type="button" onclick="limparDadosSite()" class="py-3 bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold text-xs rounded-xl">Repor Dados Iniciais</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                            <!-- Gestão da Equipa -->
+                            <div id="zona-equipa" class="hidden bg-slate-900 border border-amber-500/40 rounded-3xl p-5">
+                                <h3 class="text-xs font-black uppercase text-amber-400 mb-3">Equipa e Credenciais</h3>
+                                <form onsubmit="adicionarCredencial(event)" class="space-y-2.5 mb-4">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <input id="nova-credencial" type="text" maxlength="7" placeholder="7 dígitos" required class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs font-mono font-bold text-amber-400">
+                                        <select id="novo-cargo" class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white"></select>
+                                    </div>
+                                    <button type="submit" class="w-full py-2.5 bg-amber-500 text-slate-950 font-black rounded-xl text-xs">Criar Credencial</button>
+                                </form>
+                                <div id="lista-equipa" class="space-y-2"></div>
+                            </div>
+
+                            <!-- Pedidos e Códigos VIP -->
+                            <div id="zona-vip-admin" class="hidden bg-slate-900 border border-sky-500/40 rounded-3xl p-5 space-y-4">
+                                <div>
+                                    <h3 class="text-xs font-black uppercase text-sky-400 mb-2">Pedidos de Conta VIP</h3>
+                                    <div id="lista-pedidos-vip" class="space-y-2"></div>
+                                </div>
+                                <div id="zona-codigos-vip" class="hidden border-t border-slate-800 pt-3">
+                                    <h4 class="text-xs font-black uppercase text-amber-400 mb-2">Gerar Código VIP</h4>
+                                    <form onsubmit="gerarCodigoVip(event)" class="grid grid-cols-3 gap-2 mb-3">
+                                        <input id="texto-codigo-vip" type="text" placeholder="CÓDIGO" required class="col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-2 text-xs uppercase font-mono font-bold text-amber-400">
+                                        <input id="limite-codigo-vip" type="number" min="1" max="50" value="5" required class="bg-slate-950 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                                        <button type="submit" class="col-span-3 py-2 bg-amber-500 text-slate-950 font-black rounded-xl text-xs">Criar Código</button>
+                                    </form>
+                                    <div id="lista-codigos-vip" class="flex flex-wrap gap-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xs font-black uppercase text-slate-400 mb-3">Empresas Registadas</h3>
+                        <div id="lista-empresas-admin" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Barra inferior (Telemóvel) -->
+            <nav class="md:hidden flex justify-around items-center bg-slate-900 border-t border-slate-800 p-2 shrink-0">
+                <button type="button" data-sec="sec-explorar" onclick="mostrarSeccao('sec-explorar')" class="botao-movel flex flex-col items-center p-2 text-emerald-500"><i class="fa-solid fa-layer-group"></i><span class="text-[9px] font-bold mt-1">Explorar</span></button>
+                <button type="button" data-sec="sec-procurar" onclick="mostrarSeccao('sec-procurar')" class="botao-movel flex flex-col items-center p-2 text-slate-500"><i class="fa-solid fa-magnifying-glass"></i><span class="text-[9px] font-bold mt-1">Procurar</span></button>
+                <button type="button" data-sec="sec-mensagens" onclick="mostrarSeccao('sec-mensagens')" class="botao-movel flex flex-col items-center p-2 text-slate-500 relative">
+                    <i class="fa-solid fa-comments"></i>
+                    <span id="aviso-msg-movel" class="hidden absolute top-1.5 right-3 w-2 h-2 bg-rose-500 rounded-full"></span>
+                    <span class="text-[9px] font-bold mt-1">Mensagens</span>
+                </button>
+                <button type="button" data-sec="sec-perfil" onclick="mostrarSeccao('sec-perfil')" class="botao-movel flex flex-col items-center p-2 text-slate-500"><i class="fa-solid fa-building"></i><span class="text-[9px] font-bold mt-1">Perfil</span></button>
+                <button id="menu-movel-admin" type="button" data-sec="sec-admin" onclick="mostrarSeccao('sec-admin')" class="botao-movel hidden flex-col items-center p-2 text-slate-500"><i class="fa-solid fa-shield-halved"></i><span class="text-[9px] font-bold mt-1">Admin</span></button>
+                <button type="button" onclick="sairDaConta()" class="flex flex-col items-center p-2 text-slate-500"><i class="fa-solid fa-right-from-bracket"></i><span class="text-[9px] font-bold mt-1">Sair</span></button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- JANELAS SOBREPOSTAS (MODAIS) -->
+
+    <!-- Janela: Sobre a NexFunder -->
+    <div id="janela-sobre" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+                <h2 class="text-lg font-black text-white">Sobre a NEXFUNDER</h2>
+                <button type="button" onclick="fecharJanela('janela-sobre')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 mb-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span id="sobre-nome" class="text-sm font-black text-white">NexFunder Technologies Lda.</span>
+                    <div class="flex items-center space-x-2">
+                        <span id="sobre-estado" class="bg-emerald-500/15 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Verificada</span>
+                        <button id="btn-editar-sobre" type="button" onclick="document.getElementById('form-sobre').classList.toggle('hidden')" class="hidden text-[10px] font-black bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full">Editar</button>
+                    </div>
+                </div>
+                <p id="sobre-texto" class="text-xs text-slate-300 leading-relaxed"></p>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3 rounded-xl"><span class="text-slate-500 block text-[10px]">Sede</span><strong id="sobre-sede"></strong></div>
+                    <div class="bg-slate-900 p-3 rounded-xl"><span class="text-slate-500 block text-[10px]">Desenvolvimento</span><strong id="sobre-horas" class="text-emerald-400"></strong></div>
+                </div>
+                <div class="flex justify-between items-center bg-slate-900 p-3 rounded-xl">
+                    <span id="sobre-url" class="text-xs font-bold text-sky-400"></span>
+                    <a id="sobre-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-slate-800 text-white text-xs font-bold rounded-lg">Visitar</a>
+                </div>
+
+                <form id="form-sobre" onsubmit="guardarSobre(event)" class="hidden border-t border-slate-800 pt-3 space-y-2">
+                    <input id="edit-sobre-nome" type="text" required class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    <textarea id="edit-sobre-texto" rows="2" required class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white"></textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="edit-sobre-sede" type="text" required class="bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                        <input id="edit-sobre-horas" type="text" required class="bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="edit-sobre-estado" type="text" required class="bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                        <input id="edit-sobre-url" type="text" required class="bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-amber-500 text-slate-950 font-black rounded-xl text-xs">Guardar Alterações</button>
+                </form>
+            </div>
+            <h3 class="text-xs font-black uppercase text-slate-400 mb-2">Equipa de Administração</h3>
+            <div id="sobre-equipa" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+    </div>
+
+    <!-- Janela: Definições -->
+    <div id="janela-definicoes" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto sem-barra space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h2 class="text-lg font-black text-white">Definições da Conta</h2>
+                <button type="button" onclick="fecharJanela('janela-definicoes')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Tempo no Site</span>
+                <h3 id="tempo-no-site" class="text-2xl font-black text-emerald-400">0h 0m</h3>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <h3 class="text-xs font-black uppercase text-emerald-400">Editar Perfil</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="edit-nome" type="text" placeholder="Nome" class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                    <input id="edit-arroba" type="text" placeholder="@identificador" class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="edit-setor" class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white"></select>
+                    <input id="edit-local" type="text" placeholder="Localização" class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                </div>
+                <input id="edit-site" type="text" placeholder="Página Web (https://...)" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+                <textarea id="edit-bio" rows="3" placeholder="Descrição..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-white"></textarea>
+                <button type="button" onclick="guardarEdicaoPerfil()" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">Guardar Alterações</button>
+            </div>
+
+            <button type="button" onclick="apagarConta()" class="w-full py-2.5 bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold rounded-xl text-xs">Eliminar Conta</button>
+        </div>
+    </div>
+
+    <!-- Janela: Ver Perfil Completo -->
+    <div id="janela-ver-perfil" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="relative h-60">
+                <img id="ver-foto" src="" class="w-full h-full object-cover">
+                <button type="button" onclick="fecharJanela('janela-ver-perfil')" class="absolute top-4 right-4 w-9 h-9 bg-slate-950/80 rounded-full text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 -mt-8 relative bg-slate-900 rounded-t-3xl">
+                <h1 id="ver-nome" class="text-2xl font-black text-white">---</h1>
+                <span id="ver-arroba" class="text-xs font-bold text-emerald-400 block mb-3">@---</span>
+                <p id="ver-info" class="text-xs text-slate-400 mb-3">---</p>
+                <p id="ver-bio" class="text-sm text-slate-200 bg-slate-950 p-4 rounded-xl border border-slate-800 mb-4">---</p>
+                <div id="ver-tags" class="flex flex-wrap gap-1.5 mb-4"></div>
+                <a id="ver-site" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center mb-3">Visitar Página Oficial</a>
+                <div id="ver-botoes" class="grid grid-cols-2 gap-3">
+                    <button id="ver-btn-seguir" type="button" onclick="seguirNoPerfil()" class="py-3 bg-slate-950 text-emerald-400 border border-emerald-500/50 font-black rounded-xl text-xs">Seguir</button>
+                    <button type="button" onclick="mensagemNoPerfil()" class="py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">Mensagem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Janela: Conversa (Chat) -->
+    <div id="janela-chat" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center md:p-6">
+        <div class="w-full h-full max-w-3xl md:h-[85vh] bg-slate-950 flex flex-col md:rounded-3xl md:border md:border-slate-800 overflow-hidden shadow-2xl">
+            <header class="flex items-center p-4 border-b border-slate-800 bg-slate-900">
+                <button type="button" onclick="fecharChat()" class="text-slate-400 hover:text-white mr-3"><i class="fa-solid fa-arrow-left text-lg"></i></button>
+                <img id="chat-imagem" src="" class="w-10 h-10 rounded-full object-cover mr-3">
+                <div class="flex-1 overflow-hidden">
+                    <h3 id="chat-titulo" class="text-sm font-bold text-white truncate">---</h3>
+                    <span id="chat-subtitulo" class="text-[10px] text-emerald-400">Online</span>
+                </div>
+            </header>
+
+            <div id="chat-area-mensagens" class="flex-1 overflow-y-auto p-4 space-y-3 sem-barra"></div>
+
+            <!-- Opções rápidas (Propostas e Votações) -->
+            <div id="chat-opcoes" class="hidden bg-slate-900 border-t border-slate-800 p-4 space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="mandarProposta('🤝 Parceria Empresarial', 'Gostaríamos de explorar uma parceria comercial.')" class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-left text-xs font-bold text-emerald-400">🤝 Parceria B2B</button>
+                    <button type="button" onclick="mandarProposta('📅 Reunião Rápida', 'Sugerimos uma videochamada de 15 minutos esta semana.')" class="p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-left text-xs font-bold text-sky-400">📅 Marcar Reunião</button>
+                </div>
+                <form onsubmit="mandarVotacao(event)" class="flex gap-2">
+                    <input id="votacao-pergunta" type="text" placeholder="Pergunta..." required class="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    <input id="votacao-op1" type="text" placeholder="Opção 1" required class="w-24 bg-slate-950 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    <input id="votacao-op2" type="text" placeholder="Opção 2" required class="w-24 bg-slate-950 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                    <button type="submit" class="px-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">Criar</button>
+                </form>
+            </div>
+
+            <form onsubmit="mandarTexto(event)" class="p-3.5 border-t border-slate-800 bg-slate-900 flex items-center space-x-2">
+                <button type="button" onclick="document.getElementById('chat-opcoes').classList.toggle('hidden')" class="w-10 h-10 bg-slate-800 text-emerald-400 rounded-full flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
+                <input id="chat-campo-texto" type="text" placeholder="Escrever mensagem..." required class="flex-1 bg-slate-800 text-sm text-white rounded-full px-4 py-2.5 outline-none">
+                <button type="submit" class="w-10 h-10 bg-emerald-500 text-slate-950 rounded-full flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela: Criar Grupo -->
+    <div id="janela-grupo" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-3">
+            <div class="flex justify-between items-center">
+                <h2 class="text-base font-black text-white">Criar Grupo</h2>
+                <button type="button" onclick="fecharJanela('janela-grupo')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input id="nome-novo-grupo" type="text" placeholder="Nome do Grupo" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white">
+            <div id="lista-membros-grupo" class="max-h-52 overflow-y-auto space-y-1.5 sem-barra"></div>
+            <button type="button" onclick="criarGrupo()" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-xs">Criar Grupo</button>
+        </div>
+    </div>
+
+    <!-- Janela: Notificações e Pedidos -->
+    <div id="janela-notif" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col max-h-[80vh]">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
+                <h2 class="text-base font-black text-white">Notificações e Pedidos</h2>
+                <button type="button" onclick="fecharJanela('janela-notif')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-3 sem-barra">
+                <div id="lista-pedidos" class="space-y-2"></div>
+                <div id="lista-notif" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Janela: Obter Conta VIP -->
+    <div id="janela-vip" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-base font-black text-white">Verificação VIP NexFunder</h2>
+                <button type="button" onclick="fecharJanela('janela-vip')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <h3 class="text-xs font-black text-emerald-400">1. Desbloqueio Automático (<span id="vip-conta">0/4</span>)</h3>
+                <div id="vip-requisitos" class="space-y-1 text-xs"></div>
+                <button id="btn-vip-merito" type="button" onclick="ganharVipMerito()" class="w-full py-2.5 bg-slate-800 text-slate-500 font-black rounded-xl text-xs">Completa os requisitos</button>
+            </div>
+
+            <form onsubmit="pedirVipAdmin(event)" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <h3 class="text-xs font-black text-sky-400">2. Pedir aos Administradores</h3>
+                <input id="pedido-vip-ganhos" type="text" placeholder="Faturação Anual (Ex: 150.000€)" required class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                <input id="pedido-vip-motivo" type="text" placeholder="Motivo do pedido..." required class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs text-white">
+                <button type="submit" class="w-full py-2.5 bg-sky-400 text-slate-950 font-black rounded-xl text-xs">Enviar Pedido</button>
+            </form>
+
+            <form onsubmit="resgatarCodigoVip(event)" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex gap-2">
+                <input id="campo-codigo-vip" type="text" placeholder="CÓDIGO VIP" required class="flex-1 bg-slate-900 border border-slate-800 rounded-xl p-2 text-xs uppercase font-mono font-bold text-amber-400">
+                <button type="submit" class="px-4 bg-amber-500 text-slate-950 font-black rounded-xl text-xs">Ativar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Janela: Nova Ligação -->
+    <div id="janela-ligacao" class="fixed inset-0 bg-slate-950/95 z-50 hidden flex-col items-center justify-center p-6 text-center">
+        <h2 class="text-4xl font-black text-emerald-400 mb-2">NOVA LIGAÇÃO!</h2>
+        <p class="text-slate-300 mb-6 text-sm">Tu e <strong id="ligacao-nome" class="text-white"></strong> têm interesse mútuo.</p>
+        <img id="ligacao-foto" src="" class="w-32 h-32 rounded-full object-cover border-4 border-emerald-500 mb-6">
+        <button type="button" onclick="falarComLigacao()" class="w-full max-w-xs py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-sm mb-3">Enviar Mensagem</button>
+        <button type="button" onclick="fecharJanela('janela-ligacao')" class="text-slate-400 text-xs">Continuar a explorar</button>
+    </div>
+
+    <!-- Janela: Lista de Seguidores -->
+    <div id="janela-seguidores" class="fixed inset-0 bg-slate-950/90 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-5 flex flex-col max-h-[80vh]">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
+                <h2 id="titulo-seguidores" class="text-base font-black text-white">Seguidores</h2>
+                <button type="button" onclick="fecharJanela('janela-seguidores')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="lista-seguidores" class="flex-1 overflow-y-auto space-y-2 sem-barra"></div>
+        </div>
+    </div>
+
+    <!-- Janela: Pergunta de Confirmação -->
+    <div id="janela-pergunta" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-sm w-full text-center">
+            <h3 id="pergunta-titulo" class="text-lg font-bold text-white mb-2"></h3>
+            <p id="pergunta-texto" class="text-xs text-slate-400 mb-4"></p>
+            <input type="password" id="pergunta-campo" class="hidden w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-center text-white font-bold mb-4" placeholder="••••">
+            <div class="flex space-x-2">
+                <button type="button" onclick="fecharJanela('janela-pergunta')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Cancelar</button>
+                <button id="pergunta-confirmar" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTE 5: CÓDIGO DE FUNCIONAMENTO EM JAVASCRIPT -->
+    <script src="funcionalidades.js"></script>
+
+    <!-- BASE DE DADOS FIREBASE -->
+    <script type="module" src="base-dados-firebase.js"></script>
+</body>
+</html>

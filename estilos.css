@@ -1,0 +1,7 @@
+/* Estilos simples da página */
+body { font-family: 'Inter', sans-serif; background: #020617; color: #f8fafc; }
+.sem-barra::-webkit-scrollbar { display: none; }
+.sem-barra { scrollbar-width: none; }
+.borda-vip { box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); border-color: #38bdf8 !important; }
+@keyframes deslizar { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.faixa-movimento { display: flex; width: max-content; animation: deslizar 18s linear infinite; }
